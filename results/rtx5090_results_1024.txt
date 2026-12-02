@@ -1,0 +1,12 @@
+n = 1024, GPU = NVIDIA GeForce RTX 5090 (170 SMs), CPU threads = 16
+
+stage         time (ms)    GFLOP/s   vs CPU ref    rel err
+cpu threads       12.34      174.0         1.0x          -
+naive              2.59      829.3         4.8x    0.0e+00
+coalesced          0.32     6686.8        38.4x    0.0e+00
+shared             0.25     8439.2        48.5x    0.0e+00
+regblock           0.27     7852.7        45.1x    0.0e+00
+cublas             0.05    44561.0       256.1x    1.5e-06
+
+copies: host->device 0.37 ms (A+B), device->host 0.28 ms (C)
+cuBLAS end to end (copies + kernel): 0.70 ms
