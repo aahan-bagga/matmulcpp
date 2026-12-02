@@ -1,17 +1,15 @@
-// naive implementation in c++
-
 #include <iostream>
 #include <iterator>
 #include <print>
 
 int main() {
-    int matrix1[3][3] = { //first matrix to multiply
+    int matrix1[3][3] = {
         {1,2,3},
         {4,5,6},
         {7,8,9}
     };
 
-    int matrix2[3][3] = { //second matrix to multiply
+    int matrix2[3][3] = {
         {1,2,3},
         {4,5,6},
         {7,8,9}
@@ -24,15 +22,11 @@ int main() {
 
     std::println("Matrix1 (rows, cols) ({}, {}) \nMatrix2 (rows, cols) ({}, {})", m1_rows, m1_cols, m2_rows, m2_cols);
 
-    // can only multiply when matrix1's columns == matrix2's rows
     if (m1_cols != m2_rows) {
         std::println("can't multiply: inner dimensions don't match");
         return 1;
     }
 
-    // naive multiplication here
-    // result is (m1_rows x m2_cols); each entry is the dot product of
-    // row i of matrix1 with column j of matrix2
     int result[3][3] = {};
     for (size_t i = 0; i < m1_rows; i++) {
         for (size_t j = 0; j < m2_cols; j++) {
